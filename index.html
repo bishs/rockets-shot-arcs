@@ -46,6 +46,7 @@
   #status { color:#9aa6b8; font-variant-numeric:tabular-nums; min-width:170px; text-align:right; }
   input[type=file] { display:none; }
   #hint { color:#5d6a80; font-size:12px; }
+  #footer { flex:0 0 auto; text-align:center; padding:5px 10px 7px; background:var(--panel); color:#5d6a80; font-size:12px; font-variant-numeric:tabular-nums; }
   select { appearance:none; border:1px solid #263248; background:#111827 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238b97aa'/%3E%3C/svg%3E") no-repeat right 10px center;
     color:#e6ebf2; padding:7px 28px 7px 12px; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; max-width:260px; }
   select:hover { border-color:#3a4c70; } select:disabled { opacity:.45; cursor:default; }
@@ -89,6 +90,7 @@
     <span class="spacer"></span>
     <span id="status"></span>
   </div>
+  <div id="footer">Page views: <span id="gcCount">&hellip;</span></div>
 </div>
 
 <script>
@@ -718,6 +720,17 @@ $("btnGif").onclick = exportGif;
 resize(); camAt(0);
 if (typeof EMBEDDED !== "undefined" && EMBEDDED.shots.length) setDataset(expandCompact(EMBEDDED), false);
 requestAnimationFrame(frame);
+</script>
+<script data-goatcounter="https://rocketsshotarcs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* GoatCounter visitor count (shown in the footer) */
+(function () {
+  var el = document.getElementById("gcCount");
+  fetch("https://rocketsshotarcs.goatcounter.com/counter/TOTAL.json")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (j) { el.textContent = j.count; })
+    .catch(function () { el.textContent = "\u2013"; });
+})();
 </script>
 </body>
 </html>
