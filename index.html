@@ -90,7 +90,7 @@
     <span class="spacer"></span>
     <span id="status"></span>
   </div>
-  <div id="footer">Page views: <span id="gcCount">&hellip;</span></div>
+  <div id="footer">Visitors: <span id="gcCount">&hellip;</span></div>
 </div>
 
 <script>
@@ -723,12 +723,12 @@ requestAnimationFrame(frame);
 </script>
 <script data-goatcounter="https://rocketsshotarcs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
-/* GoatCounter visitor count (shown in the footer) */
+/* GoatCounter unique-visitor total for the whole site (not per-page views) */
 (function () {
   var el = document.getElementById("gcCount");
   fetch("https://rocketsshotarcs.goatcounter.com/counter/TOTAL.json")
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (j) { el.textContent = j.count; })
+    .then(function (j) { el.textContent = j.count_unique; })
     .catch(function () { el.textContent = "\u2013"; });
 })();
 </script>
