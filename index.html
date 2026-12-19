@@ -578,13 +578,16 @@ function drawGifHud(ctx, w, h3, hs) {
   ctx.font = "600 13px system-ui,Segoe UI,Roboto,sans-serif"; ctx.fillStyle = "#C4CED4"; ctx.fillText(f.pct, w - 14, 26);
   ctx.font = "800 26px system-ui,Segoe UI,Roboto,sans-serif"; ctx.fillStyle = "#e6ebf2"; ctx.fillText(f.fg, w - 14 - pw, 26);
   ctx.font = "12px system-ui,Segoe UI,Roboto,sans-serif"; ctx.fillStyle = "#8b97aa"; ctx.fillText(subText(hs), w - 14, 44); ctx.fillText(gameText(hs), w - 14, 60);
+  const SITE = "bishs.github.io/rockets-shot-arcs";
+  ctx.textAlign = "right"; ctx.font = "600 11px system-ui,Segoe UI,Roboto,sans-serif"; ctx.fillStyle = "#C4CED4";
+  ctx.fillText(SITE, w - 14, h3 - 12); const siteW = ctx.measureText(SITE).width + 14;
   const ll = lastLine(hs);
   if (ll) {
     ctx.textAlign = "left"; ctx.font = "700 13px system-ui,Segoe UI,Roboto,sans-serif"; ctx.fillStyle = "#C4CED4";
     const tag = ll.made ? "  MADE" : "  MISSED";
     ctx.font = "700 13px system-ui,Segoe UI,Roboto,sans-serif";
     const tw = ctx.measureText(tag).width;
-    const txt = wrapText(ctx, ll.player + " — " + ll.desc, w - 28 - tw);
+    const txt = wrapText(ctx, ll.player + " — " + ll.desc, w - 28 - tw - siteW);
     ctx.fillText(txt, 14, h3 - 12); const x2 = 14 + ctx.measureText(txt).width;
     ctx.fillStyle = ll.made ? "#ff5c85" : "#9aa3b2"; ctx.fillText(tag, x2, h3 - 12);
   }
